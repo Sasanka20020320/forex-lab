@@ -11,6 +11,7 @@ app.use(express.json());
 // Routes
 const accountRoutes = require("./src/routes/accountRoutes");
 const strategyRoutes = require("./src/routes/strategyRoutes");
+const instrumentRoutes = require("./src/routes/instrumentRoutes");
 
 // Health check endpoint
 app.get("/api/health", async (req, res) => {
@@ -37,6 +38,7 @@ app.get("/api/health", async (req, res) => {
 
 app.use("/api/accounts", accountRoutes);
 app.use("/api/strategies", strategyRoutes);
+app.use("/api/instruments", instrumentRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
