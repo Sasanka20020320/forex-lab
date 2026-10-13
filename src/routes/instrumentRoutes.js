@@ -4,7 +4,7 @@ const router = express.Router();
 const {
     getInstruments,
     getInstrumentById,
-    createInnstrument,
+    createInstrument,
     updateInstrument,
     deleteInstrument
 } = require("../controllers/instrumentController");
@@ -16,7 +16,7 @@ router.get("/", getInstruments);
 router.get("/:id", getInstrumentById);
 
 // POST create instrument
-router.post("/", createInnstrument);
+router.post("/", createInstrument);
 
 // PUT update instrument
 router.put("/:id", updateInstrument);

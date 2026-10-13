@@ -62,7 +62,7 @@ const getInstrumentById = async (req, res) => {
 };
 
 // Create instrument
-const createInnstrument = async (req, res) => {
+const createInstrument = async (req, res) => {
     const {
         symbol,
         instrument_name, 
@@ -353,7 +353,7 @@ const deleteInstrument = async (req, res) => {
 module.exports = {
     getInstruments,
     getInstrumentById,
-    createInnstrument,
+    createInstrument,
     updateInstrument,
     deleteInstrument
 };

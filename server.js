@@ -12,6 +12,7 @@ app.use(express.json());
 const accountRoutes = require("./src/routes/accountRoutes");
 const strategyRoutes = require("./src/routes/strategyRoutes");
 const instrumentRoutes = require("./src/routes/instrumentRoutes");
+const tradingSessionRoutes = require("./src/routes/tradingSessionRoutes");
 
 // Health check endpoint
 app.get("/api/health", async (req, res) => {
@@ -39,6 +40,7 @@ app.get("/api/health", async (req, res) => {
 app.use("/api/accounts", accountRoutes);
 app.use("/api/strategies", strategyRoutes);
 app.use("/api/instruments", instrumentRoutes);
+app.use("/api/trading-sessions", tradingSessionRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
