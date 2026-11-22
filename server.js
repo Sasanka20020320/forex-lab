@@ -14,6 +14,7 @@ const strategyRoutes = require("./src/routes/strategyRoutes");
 const instrumentRoutes = require("./src/routes/instrumentRoutes");
 const tradingSessionRoutes = require("./src/routes/tradingSessionRoutes");
 const tradesRoutes = require("./src/routes/tradeRoutes");
+const tradeNoteRoutes = require("./src/routes/tradeNoteRoutes");
 
 // Health check endpoint
 app.get("/api/health", async (req, res) => {
@@ -43,6 +44,7 @@ app.use("/api/strategies", strategyRoutes);
 app.use("/api/instruments", instrumentRoutes);
 app.use("/api/trading-sessions", tradingSessionRoutes);
 app.use("/api/trades", tradesRoutes);
+app.use("/api/trade-notes", tradeNoteRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
