@@ -133,7 +133,7 @@ const createInstrument = async (req, res) => {
             ]
         );
 
-        res.status(200).json({
+        res.status(201).json({
             success: true,
             message: "Instrument created successfully",
             data: {
@@ -187,7 +187,7 @@ const updateInstrument = async (req, res) => {
     if (
         typeof symbol !== "string" || !symbol.trim() ||
         typeof instrument_name !== "string" || !instrument_name.trim() ||
-        typeof asset_type != "string" || !asset_type.trim() ||
+        typeof asset_type !== "string" || !asset_type.trim() ||
         typeof base_currency !== "string" || !base_currency.trim() ||
         typeof quote_currency !== "string" || !quote_currency.trim()
     ) {

@@ -45,7 +45,8 @@ const getTrades = async (req, res) => {
             JOIN trading_accounts a ON t.account_id = a.account_id
             JOIN strategies s ON t.strategy_id = s.strategy_id
             JOIN instruments i ON t.instrument_id = i.instrument_id
-            JOIN trading_sessions ts ON t.session_id = ts.session_id`
+            JOIN trading_sessions ts ON t.session_id = ts.session_id
+            ORDER BY t.open_time DESC`
         );
 
         res.status(200).json({
@@ -77,14 +78,11 @@ const getTradeById = async (req, res) => {
     try {
         const [trades] = await pool.query(
             `SELECT 
-                t.trade_id,
+                t.*,
                 a.account_name,
                 s.strategy_name,
                 i.symbol,
-                ts.session_name,
-                t.trade_type,
-                t.status,
-                t.profit_loss
+                ts.session_name
             FROM trades t
             JOIN trading_accounts a ON t.account_id = a.account_id
             JOIN strategies s ON t.strategy_id = s.strategy_id
@@ -293,7 +291,7 @@ const createTrade = async (req, res) => {
     }
 
     // Stop Loss validation
-    if (stop_loss !== undefined &&
+    if (stop_loss !== undefined && stop_loss !== null &&
         (!Number.isFinite(stop_loss) || stop_loss <= 0)
     ) {
         return res.status(400).json({
@@ -302,7 +300,7 @@ const createTrade = async (req, res) => {
         });
     }
 
-    if (stop_loss !== undefined && 
+    if (stop_loss !== undefined && stop_loss !== null &&
         (
             (cleanTradeType === 'BUY' && stop_loss >= entry_price) ||
             (cleanTradeType === 'SELL' && stop_loss <= entry_price)
@@ -315,7 +313,7 @@ const createTrade = async (req, res) => {
     }
 
     // Take Profit validation
-    if (take_profit !== undefined &&
+    if (take_profit !== undefined && take_profit !== null &&
         (!Number.isFinite(take_profit) || take_profit <= 0)
     ) {
         return res.status(400).json({
@@ -324,7 +322,7 @@ const createTrade = async (req, res) => {
         });
     }
 
-    if (take_profit !== undefined && 
+    if (take_profit !== undefined && take_profit !== null &&
         (
             (cleanTradeType === 'BUY' && take_profit <= entry_price) ||
             (cleanTradeType === 'SELL' && take_profit >= entry_price)
@@ -336,7 +334,11 @@ const createTrade = async (req, res) => {
         });
     }
 
-    if (stop_loss !== undefined && take_profit !== undefined && stop_loss === take_profit) {
+    if (
+        stop_loss !== undefined && stop_loss !== null && 
+        take_profit !== undefined && take_profit !== null && 
+        stop_loss === take_profit
+    ) {
         return res.status(400).json({
             success: false,
             message: "Stop loss and take profit cannot be equal"
@@ -356,7 +358,7 @@ const createTrade = async (req, res) => {
         });
     }
 
-    if (cleanStatus === "CLOSED" && (close_reason === undefined || close_reason === null || close_reason === "")) {
+    if (cleanStatus === "CLOSED" && !cleanCloseReason) {
         return res.status(400).json({
             success: false,
             message: "Close reason must be provided for closed trades"
@@ -767,6 +769,23 @@ const updateTrade = async (req, res) => {
             });
         }
 
+        // Validate closing time is not earlier than opening time
+        if (cleanStatus === "CLOSED") {
+            const openTime = new Date(updatedData.open_time);
+            const closeTime = new Date(updatedData.close_time);
+
+            if (
+                isNaN(openTime.getTime()) ||
+                isNaN(closeTime.getTime()) ||
+                closeTime < openTime
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Close time cannot be earlier than open time"
+                });
+            }
+        }
+
         // Update trade in database
         const [result] = await pool.query(
             `UPDATE trades SET
@@ -821,9 +840,11 @@ const deleteTrade = async (req, res) => {
         });
     }
 
-    const connection = await pool.getConnection();
+    let connection;
 
     try {
+        connection = await pool.getConnection();
+
         await connection.beginTransaction();
 
         // Check whether the trade exists and lock its row
@@ -858,7 +879,7 @@ const deleteTrade = async (req, res) => {
 
         // Remove trade-tag associations
         await connection.execute(
-            "DELETE FROM trades WHERE trade_id = ?",
+            "DELETE FROM trade_tags WHERE trade_id = ?",
             [id]
         );
 
@@ -875,16 +896,20 @@ const deleteTrade = async (req, res) => {
             message: "Trade deleted successfully"
         });
     } catch (error) {
-        await connection.rollback();
+        if (connection) {
+            await connection.rollback();
+        }
 
-        console.error("Error deleteing trade:", error.message);
+        console.error("Error deleting trade:", error);
 
         return res.status(500).json({
             success: false,
             message: "Failed to delete trade"
         });
     } finally {
-        connection.release();
+        if (connection) {
+            connection.release();
+        }
     }
 };
 

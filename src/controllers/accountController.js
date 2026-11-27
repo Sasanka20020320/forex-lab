@@ -348,9 +348,22 @@ const deleteAccount = async (req, res) => {
             });
         }
 
+        // Check whether the account has associated trades
+        const [trades] = await pool.query(
+            "SELECT trade_id FROM trades WHERE account_id = ? LIMIT 1",
+            [id]
+        );
+
+        if (trades.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: "Cannot delete this account because it has associated trades"
+            });
+        }
+
         // Delete the account
         await pool.query(
-            `DELETE FROM trading_accounts WHERE account_id = ?`, 
+            "DELETE FROM trading_accounts WHERE account_id = ?",
             [id]
         );
 
@@ -362,15 +375,7 @@ const deleteAccount = async (req, res) => {
             }
         });
     } catch (error) {
-        console.error(error);
-
-        console.error("Error details:", {
-            message: error.message,
-            code: error.code,
-            errno: error.errno,
-            sqlMessage: error.sqlMessage,
-            sql: error.sql
-        });
+        console.error("Error deleting account:", error);
 
         res.status(500).json({
             success: false,

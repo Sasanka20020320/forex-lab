@@ -41,7 +41,7 @@ const getStrategyById = async (req, res) => {
 
         // Check whether the strategy exists
         if (strategies.length === 0) {
-            return res.status(400).json({
+            return res.status(404).json({
                 success: false,
                 message: "Strategy not found"
             });
@@ -66,7 +66,7 @@ const createStrategy = async (req, res) => {
     const { user_id, strategy_name, description } = req.body;
 
     // Validate required fields
-    if (user_id === undefined || !strategy_name || !strategy_name.trim()) {
+    if (user_id === undefined || typeof strategy_name !== "string" || !strategy_name.trim()) {
         return res.status(400).json({
             success: false,
             message: "User ID and strategy name are required"
@@ -74,7 +74,9 @@ const createStrategy = async (req, res) => {
     }
 
     // Validate user ID
-    if (!Number.isInteger(user_id) || user_id <= 0) {
+    const userId = Number(user_id);
+    
+    if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(400).json({
             success: false,
             message: "User ID must be a positive integer"
@@ -106,7 +108,7 @@ const createStrategy = async (req, res) => {
     try {
         // Check whether the user exists
         const [users] = await pool.query(
-            "SELECT user_id FROM users WHERE user_id = ?", [user_id]
+            "SELECT user_id FROM users WHERE user_id = ?", [userId]
         );
 
         if (users.length === 0) {
@@ -121,7 +123,7 @@ const createStrategy = async (req, res) => {
             `INSERT INTO strategies (user_id, strategy_name, description)
             VALUES (?, ?, ?)`,
             [
-                user_id,
+                userId,
                 trimmedName,
                 description?.trim() || null
             ]
@@ -132,7 +134,7 @@ const createStrategy = async (req, res) => {
             message: "Strategy created successfully",
             data: {
                 strategy_id: result.insertId,
-                user_id,
+                user_id: userId,
                 strategy_name: trimmedName,
                 description: description?.trim() || null
             }
@@ -174,7 +176,9 @@ const updateStrategy = async (req, res) => {
     }
 
     // Validate user ID
-    if (!Number.isInteger(user_id) || user_id <= 0) {
+    const userId = Number(user_id);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(400).json({
             success: false,
             message: "User ID must be a positive integer"
@@ -220,7 +224,7 @@ const updateStrategy = async (req, res) => {
 
         // Check whether the user exists
         const [users] = await pool.query(
-            "SELECT user_id FROM users WHERE user_id = ?", [user_id]
+            "SELECT user_id FROM users WHERE user_id = ?", [userId]
         );
 
         if (users.length === 0) {
@@ -235,7 +239,7 @@ const updateStrategy = async (req, res) => {
             `UPDATE strategies
             SET user_id = ?, strategy_name = ?, description = ?
             WHERE strategy_id = ?`,
-            [user_id, trimmedName, trimmedDescription, id]
+            [userId, trimmedName, trimmedDescription, id]
         );
 
         res.status(200).json({
@@ -243,7 +247,7 @@ const updateStrategy = async (req, res) => {
             message: "Strategy updated successfully",
             data: {
                 strategy_id: id,
-                user_id,
+                user_id: userId,
                 strategy_name: trimmedName,
                 description: trimmedDescription
             }

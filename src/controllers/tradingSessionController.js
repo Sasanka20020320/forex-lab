@@ -122,6 +122,9 @@ const createTradingSession = async (req, res) => {
         });
     }
 
+    const cleanStartTime = start_time.trim();
+    const cleanEndTime = end_time.trim();
+
     try {
         // Check whether the session already exists
         const [exists] = await pool.query(
@@ -141,8 +144,8 @@ const createTradingSession = async (req, res) => {
             VALUES (?, ?, ?)`,
             [
                 cleanSessionName,
-                start_time,
-                end_time
+                cleanStartTime,
+                cleanEndTime
             ]
         );
 
@@ -152,8 +155,8 @@ const createTradingSession = async (req, res) => {
             data: {
                 session_id: result.insertId,
                 session_name: cleanSessionName,
-                start_time: start_time,
-                end_time: end_time
+                start_time: cleanStartTime,
+                end_time: cleanEndTime
             }
         });
     } catch (error) {
@@ -220,6 +223,9 @@ const updateTradingSession = async (req, res) => {
         });
     }
 
+    const cleanStartTime = start_time.trim();
+    const cleanEndTime = end_time.trim();
+
     try {
         // FInd the trading session
         const [tradingSessions] = await pool.query(
@@ -255,8 +261,8 @@ const updateTradingSession = async (req, res) => {
             WHERE session_id = ?`,
             [
                 cleanSessionName,
-                start_time,
-                end_time,
+                cleanStartTime,
+                cleanEndTime,
                 id
             ]
         );
@@ -267,8 +273,8 @@ const updateTradingSession = async (req, res) => {
             data: {
                 session_id: id,
                 session_name: cleanSessionName,
-                start_time: start_time,
-                end_time: end_time
+                start_time: cleanStartTime,
+                end_time: cleanEndTime
             }
         });
     } catch (error) {
@@ -329,7 +335,8 @@ const deleteTradingSession = async (req, res) => {
 
         // Handle foreign key constraint errors
         if (
-            error.code === "ER_ROW_IS_REFERENCED_2"
+            error.code === "ER_ROW_IS_REFERENCED_2" ||
+            error.code === "ER_NO_REFERENCED_ROW_2"
         ) {
             return res.status(409).json({
                 success: false,
