@@ -2,7 +2,7 @@ import { Sun, Moon, UserRound } from "lucide-react";
 
 import "../styles/topbar.css";
 
-function Topbar() {
+function Topbar({ theme, onToggleTheme }) {
     return (
         <header className="topbar">
             {/* Page title */}
@@ -13,8 +13,16 @@ function Topbar() {
 
             {/* Actions */}
             <div className="topbar-actions">
-                <button className="theme-toggle" aria-label="Toggle theme">
-                    <Sun size={18} />
+                <button 
+                    className="theme-toggle" 
+                    aria-label="Toggle theme"
+                    onClick={onToggleTheme}
+                >
+                    {theme === "dark" ? (
+                        <Sun size={18} />
+                    ) : (
+                        <Moon size={18} />
+                    )} 
                 </button>
 
                 <div className="topbar-divider"></div>
