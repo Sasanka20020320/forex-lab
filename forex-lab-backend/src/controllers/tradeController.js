@@ -34,13 +34,25 @@ const getTrades = async (req, res) => {
         const [trades] = await pool.query(
             `SELECT 
                 t.trade_id,
+                t.account_id,
+                t.strategy_id,
+                t.instrument_id,
+                t.session_id,
+                t.position_size,
+                t.stop_loss,
+                t.take_profit,
+                t.close_reason,
                 a.account_name,
                 s.strategy_name,
                 i.symbol,
                 ts.session_name,
                 t.trade_type,
+                t.entry_price,
+                t.exit_price,
                 t.status,
-                t.profit_loss
+                t.profit_loss,
+                t.open_time,
+                t.close_time
             FROM trades t
             JOIN trading_accounts a ON t.account_id = a.account_id
             JOIN strategies s ON t.strategy_id = s.strategy_id
