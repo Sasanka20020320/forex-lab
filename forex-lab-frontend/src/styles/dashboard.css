@@ -79,20 +79,37 @@
 
 /* Card value */
 .summary-card h3 {
-    margin-top: 20px;
+    margin-top: 22px;
 
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.7px;
 
     color: var(--text-primary);
 }
 
 /* Card description */
 .summary-card > p {
-    margin-top: 7px;
+    margin-top: 8px;
     font-size: 11px;
     color: var(--text-muted);
+}
+
+/* Summary card value colors */
+.summary-value.neutral {
+    color: var(--text-primary);
+}
+
+.summary-value.accent {
+    color: var(--accent-primary);
+}
+
+.summary-value.positive {
+    color: var(--success);
+}
+
+.summary-value.negative {
+    color: var(--danger);
 }
 
 .analytics-grid {
@@ -163,13 +180,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
     margin-bottom: 20px;
-}
-
-.recent-trades-header h3 {
-    font-size: 14px;
-    font-weight: 650;
-    color: var(--text-primary);
 }
 
 .recent-trades-header h3 {
@@ -185,7 +197,7 @@
 }
 
 .view-all-button {
-    padding: 8px 13px;
+    padding: 8px 14px;
 
     font-size: 11px;
     font-weight: 600;
@@ -193,14 +205,17 @@
     color: var(--accent-primary);
     background-color: rgba(59, 130, 246, 0.1);
 
-    border: none;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
 
-    transition: background-color 0.2s ease;
+    transition: 
+        background-color 0.2s ease;
+        border-color: 0.2s ease;
 }
 
 .view-all-button:hover {
-    background-color: rgba(59, 130, 246, 0.2);
+    background-color: rgba(59, 130, 246, 0.16);
+    border-color: var(--accent-primary);
 }
 
 /* Table */
@@ -237,10 +252,128 @@
     border-bottom: 1px solid var(--border-color);
 }
 
+.trades-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.trades-table td:nth-child(3),
+.trades-table td:nth-child(4),
+.trades-table td:nth-child(5) {
+    font-variant-numeric: tabular-nums;
+}
+
+.trades-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .trades-table .empty-table {
     padding: 35px 14px;
     text-align: center;
     color: var(--text-muted);
+}
+
+/* Trade Type labels */
+.trade-type {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.trade-type.buy {
+    color: var(--success);
+    background-color: rgba(34, 197, 94, 0.12);
+}
+
+.trade-type.sell {
+    color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+/* Trade status labels */
+.trade-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.trade-status.open {
+    color: var(--warning);
+    background-color: rgba(245, 158, 11, 0.12);
+}
+
+.trade-status.closed {
+    color: var(--text-secondary);
+    background-color: var(--bg-hover);
+}
+
+/* Profit and loss values */
+.profit-positive {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.profit-negative {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.chart-container {
+    width: 100%;
+    height: 320px;
+    min-width: 0;
+}
+
+/* Staticstics */
+.statistics-section{
+    margin-top: 24px;
+}
+
+.statistics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+    justify-content: center;
+}
+
+.statistic-item {
+    flex: 1 1 calc(25% - 18px);
+    min-width: 180px;
+    padding: 18px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.statistics-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.statistic-item h3 {
+    font-size: 19px;
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+/* Trade Statistics Colors */
+.statistic-item.positive h3 {
+    color: var(--success);
+}
+
+.statistic-item.negative h3 {
+    color: var(--danger);
+}
+
+.statistic-item.neutral h3 {
+    color: var(--text-primary);
 }
 
 /* Responsive layout */
@@ -260,5 +393,18 @@
 @media (max-width: 1000px) {
     .analytics-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive Statistics Grid */
+@media (max-width: 1024px) {
+    .statistics-grid {
+        flex-basis: calc(50% - 18px);
+    }
+}
+
+@media (max-width: 480px) {
+    .statistics-grid {
+        flex-basis: 100%;
     }
 }
