@@ -1,0 +1,156 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header h1,
+.page-header p {
+    margin-top: 0;
+}
+
+.strategies-table-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.strategies-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+
+.strategies-table th,
+.strategies-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.strategies-table th {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.strategies-table td {
+    font-size: 14px;
+}
+
+.strategies-page tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.strategies-table td:last-child {
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.strategies-table td:nth-child(3) {
+    min-width: 300px;
+    max-width: 450px;
+    overflow-wrap: break-word;
+}
+
+.add-strategy-btn,
+.save-strategy-btn {
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.add-strategy-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-strategy-btn:hover {
+    background: var(--accent-hover);
+}
+
+.strategy-form {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.strategy-form h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+}
+
+.strategy-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.strategy-form label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.strategy-form input,
+.strategy-form textarea {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 11px;
+    font: inherit;
+}
+
+.strategy-form textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cancel-strategy-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.edit-strategy-btn {
+    background: transparent;
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.delete-strategy-btn {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-strategy-btn:hover,
+.save-strategy-btn:hover {
+    opacity: 0.9;
+}

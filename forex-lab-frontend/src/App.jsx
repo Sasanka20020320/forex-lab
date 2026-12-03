@@ -5,6 +5,7 @@ import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import Trades from "./pages/Trades";
 import Accounts from "./pages/Accounts";
+import Strategies from "./pages/Strategies";
 
 function App() {
   const [theme, setTheme] = useState(
@@ -35,6 +36,7 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/trades" element={<Trades />} />
         <Route path="/accounts" element={<Accounts />} />
+        <Route path="/strategies" element={<Strategies />} />
       </Route>
     </Routes>
   );
