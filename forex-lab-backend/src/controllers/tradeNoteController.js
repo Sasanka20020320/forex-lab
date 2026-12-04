@@ -12,7 +12,8 @@ const getTradeNotes = async (req, res) => {
                 tn.created_at,
                 t.trade_type,
                 t.status,
-                i.symbol
+                i.symbol,
+                t.profit_loss
             FROM trade_notes tn
             JOIN trades t ON tn.trade_id = t.trade_id
             JOIN instruments i ON t.instrument_id = i.instrument_id

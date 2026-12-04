@@ -1,0 +1,324 @@
+/* Journal Page */
+
+.journal-page {
+    width: 100%;
+}
+
+/* Header */
+
+.journal-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.journal-page .page-header h1 {
+    color: var(--text-primary);
+    margin: 0 0 8px;
+}
+
+.journal-page .page-header p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Add Journal Button */
+
+.add-journal-btn,
+.save-journal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.add-journal-btn:hover,
+.save-journal-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* Journal Form */
+
+.journal-form {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.journal-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.journal-form-header h2 {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.close-journal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.journal-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.journal-form label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.journal-form input,
+.journal-form select,
+.journal-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 11px;
+    font: inherit;
+}
+
+.journal-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.journal-form input:focus,
+.journal-form select:focus,
+.journal-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+/* Form Actions */
+
+.journal-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cancel-journal-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Journal Table */
+
+.journal-table-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.journal-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+
+.journal-table th,
+.journal-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.journal-table th {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.journal-table td {
+    font-size: 14px;
+}
+
+.journal-table tbody tr:hover {
+    background: var(--bg-primary);
+}
+
+.journal-actions {
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+/* Action Buttons */
+
+.edit-journal-btn,
+.delete-journal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.edit-journal-btn {
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+}
+
+.delete-journal-btn {
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+/* Messages */
+
+.journal-message {
+    color: var(--text-secondary);
+    padding: 16px 0;
+}
+
+.journal-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+/* Read More */
+
+.read-more-btn {
+    display: block;
+    background: transparent;
+    border: none;
+    color: var(--accent-primary);
+    padding: 6px 0 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+/* Journal Modal */
+
+.journal-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.journal-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.journal-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.journal-modal-header h2 {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.journal-modal-header button {
+    display: flex;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.journal-modal-trade {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 12px 0 20px;
+}
+
+.journal-modal-description {
+    color: var(--text-primary);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Trade outcome indicators */
+
+.journal-table tbody tr.journal-row-win {
+    border-left: 4px solid var(--success);
+}
+
+.journal-table tbody tr.journal-row-loss {
+    border-left: 4px solid var(--danger);
+}
+
+.journal-table tbody tr.journal-row-open {
+    border-left: 4px solid var(--warning);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .journal-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .journal-form {
+        padding: 18px;
+    }
+
+    .journal-table-container {
+        padding: 12px;
+    }
+
+    .journal-table th,
+    .journal-table td {
+        padding: 10px;
+    }
+}
