@@ -1,29 +1,42 @@
 const pool = require("../config/db");
 
 // Validate the time
+// const isValidTime = (timeString) => {
+//     if (typeof timeString !== "string") {
+//         return false;
+//     }
+
+//     const regex = /^\d{2}:\d{2}:\d{2}$/;
+
+//     if (!regex.test(timeString)) {
+//         return false;
+//     }
+
+//     // Split componenets into integers
+//     const parts = timeString.split(':');
+//     const hours = parseInt(parts[0], 10);
+//     const minutes = parseInt(parts[1], 10);
+//     const seconds = parseInt(parts[2], 10);
+
+//     // Validate time ranges
+//     if (hours < 0 || hours > 23) return false;
+//     if (minutes < 0 || minutes > 59) return false;
+//     if (seconds < 0 || seconds > 59) return false;
+
+//     return true;
+// };
+
+// Validate time in HH:MM:SS format
 const isValidTime = (timeString) => {
     if (typeof timeString !== "string") {
         return false;
     }
 
-    const regex = /^\d{2}:\d{2}:\d{2}$/;
+    const time = timeString.trim();
 
-    if (!regex.test(timeString)) {
-        return false;
-    }
+    const regex = /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
 
-    // Split componenets into integers
-    const parts = timeString.split(':');
-    const hours = parseInt(parts[0], 10);
-    const minutes = parseInt(parts[1], 10);
-    const seconds = parseInt(parts[2], 10);
-
-    // Validate time ranges
-    if (hours < 0 || hours > 23) return false;
-    if (minutes < 0 || minutes > 59) return false;
-    if (seconds < 0 || seconds > 59) return false;
-
-    return true;
+    return regex.test(time);
 };
 
 // Get all trading sessions
@@ -94,6 +107,17 @@ const createTradingSession = async (req, res) => {
         end_time
     } = req.body;
 
+    // Normalize the time
+    const normalizedStartTime =
+        typeof start_time === "string" && /^\d{2}:\d{2}$/.test(start_time.trim())
+            ? `${start_time.trim()}:00`
+            : start_time;
+
+    const normalizedEndTime =
+        typeof end_time === "string" && /^\d{2}:\d{2}$/.test(end_time.trim())
+            ? `${end_time.trim()}:00`
+            : end_time;
+
     // Required fields validation
     if (typeof session_name !== 'string' || !session_name.trim() ||
         typeof start_time !== 'string' || !start_time.trim() ||
@@ -115,15 +139,15 @@ const createTradingSession = async (req, res) => {
     }
 
     // Session time validation
-    if (!isValidTime(start_time) || !isValidTime(end_time)) {
+    if (!isValidTime(normalizedStartTime) || !isValidTime(normalizedEndTime)) {
         return res.status(400).json({
             success: false,
             message: "Start time and end time must use valid HH:MM:SS format"
         });
     }
 
-    const cleanStartTime = start_time.trim();
-    const cleanEndTime = end_time.trim();
+    const cleanStartTime = normalizedStartTime.trim();
+    const cleanEndTime = normalizedEndTime.trim();
 
     try {
         // Check whether the session already exists
@@ -194,6 +218,17 @@ const updateTradingSession = async (req, res) => {
         end_time
     } = req.body;
 
+    // Normalize the time
+    const normalizedStartTime =
+        typeof start_time === "string" && /^\d{2}:\d{2}$/.test(start_time.trim())
+            ? `${start_time.trim()}:00`
+            : start_time;
+
+    const normalizedEndTime =
+        typeof end_time === "string" && /^\d{2}:\d{2}$/.test(end_time.trim())
+            ? `${end_time.trim()}:00`
+            : end_time;
+
     // Required fields validation
     if (typeof session_name !== 'string' || !session_name.trim() ||
         typeof start_time !== 'string' || !start_time.trim() ||
@@ -216,15 +251,15 @@ const updateTradingSession = async (req, res) => {
     }
 
     // Time validation
-    if (!isValidTime(start_time) || !isValidTime(end_time)) {
+    if (!isValidTime(normalizedStartTime) || !isValidTime(normalizedEndTime)) {
         return res.status(400).json({
             success: false,
             message: "Start time and end time must use valid HH:MM:SS format"
         });
     }
 
-    const cleanStartTime = start_time.trim();
-    const cleanEndTime = end_time.trim();
+    const cleanStartTime = normalizedStartTime.trim();
+    const cleanEndTime = normalizedEndTime.trim();
 
     try {
         // FInd the trading session

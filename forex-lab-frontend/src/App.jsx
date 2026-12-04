@@ -7,6 +7,7 @@ import Trades from "./pages/Trades";
 import Accounts from "./pages/Accounts";
 import Strategies from "./pages/Strategies";
 import Instruments from "./pages/Instruments";
+import Sessions from "./pages/Sessions";
 
 function App() {
   const [theme, setTheme] = useState(
@@ -39,6 +40,7 @@ function App() {
         <Route path="/accounts" element={<Accounts />} />
         <Route path="/strategies" element={<Strategies />} />
         <Route path="/instruments" element={<Instruments />} />
+        <Route path="/sessions" element={<Sessions />} />
       </Route>
     </Routes>
   );
