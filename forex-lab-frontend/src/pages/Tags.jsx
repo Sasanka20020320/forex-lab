@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Pencil, Trash2, Plus, X } from "lucide-react";
 import {
@@ -7,6 +6,12 @@ import {
     updateTag,
     deleteTag
 } from "../services/tagService";
+import { getAllTrades } from "../services/tradeService";
+import {
+    getTradeTags,
+    assignTagToTrade,
+    removeTagFromTrade
+} from "../services/tradeTagService";
 import "../styles/tags.css";
 
 function Tags() {
@@ -17,6 +22,11 @@ function Tags() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
+    const [trades, setTrades] = useState([]);
+    const [selectedTradeId, setSelectedTradeId] = useState("");
+    const [assignedTags, setAssignedTags] = useState([]);
+    const [selectedTagId, setSelectedTagId] = useState("");
+    const [assignmentLoading, setAssignmentLoading] = useState(false);
 
     const fetchTags = async () => {
         try {
@@ -31,9 +41,40 @@ function Tags() {
         }
     };
 
+    const fetchTrades = async () => {
+        try {
+            const response = await getAllTrades();
+            setTrades(response.data || []);
+        } catch (err) {
+            setError(err.response?.data?.message || "Failed to load trades.");
+        }
+    };
+
+    const fetchAssignedTags = async (tradeId) => {
+        if (!tradeId) {
+            setAssignedTags([]);
+            return;
+        }
+
+        try {
+            const response = await getTradeTags(tradeId);
+            setAssignedTags(response.data || []);
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Failed to load assigned tags."
+            );
+        }
+    };
+
     useEffect(() => {
         fetchTags();
+        fetchTrades();
     }, []);
+
+    useEffect(() => {
+        fetchAssignedTags(selectedTradeId);
+    }, [selectedTradeId]);
 
     const resetForm = () => {
         setTagName("");
@@ -87,6 +128,54 @@ function Tags() {
             await fetchTags();
         } catch (err) {
             setError(err.response?.data?.message || "Failed to delete tag.");
+            setMessage("");
+        }
+    };
+
+    const handleAssignTag = async () => {
+        if (!selectedTradeId || !selectedTagId) {
+            setError("Please select both a trade and a tag.");
+            return;
+        }
+
+        try {
+            setAssignmentLoading(true);
+
+            await assignTagToTrade(selectedTradeId, selectedTagId);
+
+            setMessage("Tag assigned to trade successfully.");
+            setError("");
+            setSelectedTagId("");
+
+            await fetchAssignedTags(selectedTradeId);
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Failed to assign tag."
+            );
+            setMessage("");
+        } finally {
+            setAssignmentLoading(false);
+        }
+    };
+
+    const handleRemoveAssignedTag = async (tagId) => {
+        if (!window.confirm("Remove this tag from the selected trade?")) {
+            return;
+        }
+
+        try {
+            await removeTagFromTrade(selectedTradeId, tagId);
+
+            setMessage("Tag removed from trade successfully.");
+            setError("");
+
+            await fetchAssignedTags(selectedTradeId);
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Failed to remove tag."
+            );
             setMessage("");
         }
     };
@@ -147,6 +236,118 @@ function Tags() {
                     </form>
                 </div>
             )}
+
+            <div className="tag-assignment-card">
+                <div className="section-header">
+                    <div>
+                        <h2>Trade Tag Assignment</h2>
+                        <p>Manage tags assigned to individual trades.</p>
+                    </div>
+                </div>
+
+                <div className="assignment-controls">
+                    <div className="assignment-field">
+                        <label htmlFor="trade-select">Select Trade</label>
+                        <select
+                            id="trade-select"
+                            value={selectedTradeId}
+                            onChange={(e) => {
+                                setSelectedTradeId(e.target.value);
+                                setMessage("");
+                                setError("");
+                            }}
+                        >
+                            <option value="">Choose a trade</option>
+
+                            {trades.map((trade) => (
+                                <option
+                                    key={trade.trade_id}
+                                    value={trade.trade_id}
+                                >
+                                    #{trade.trade_id} - {trade.symbol} ({trade.trade_type})
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="assignment-field">
+                        <label htmlFor="tag-select">Select Tag</label>
+                        <select
+                            id="tag-select"
+                            value={selectedTagId}
+                            onChange={(e) => setSelectedTagId(e.target.value)}
+                        >
+                            <option value="">Choose a tag</option>
+
+                            {tags
+                                .filter(
+                                    (tag) =>
+                                        !assignedTags.some(
+                                            (assigned) =>
+                                                assigned.tag_id === tag.tag_id
+                                        )
+                                )
+                                .map((tag) => (
+                                    <option
+                                        key={tag.tag_id}
+                                        value={tag.tag_id}
+                                    >
+                                        {tag.tag_name}
+                                    </option>
+                                ))}
+                        </select>
+                    </div>
+
+                    <button
+                        className="save-tags-btn"
+                        onClick={handleAssignTag}
+                        disabled={
+                            !selectedTradeId ||
+                            !selectedTagId ||
+                            assignmentLoading
+                        }
+                    >
+                        {assignmentLoading ? "Assigning..." : "Assign Tag"}
+                    </button>
+                </div>
+
+                <div className="assigned-tags-section">
+                    <h3>Assigned Tags</h3>
+
+                    {!selectedTradeId ? (
+                        <p className="table-message">
+                             Select a trade to view its assigned tags.
+                        </p>
+                    ) : assignedTags.length === 0 ? (
+                        <p className="table-message">
+                            No tags assigned to this trade yet.
+                        </p>
+                    ) : (
+                        <div className="assigned-tags-list">
+                            {assignedTags.map((tag) => (
+                                <div
+                                    className="assigned-tag-item"
+                                    key={tag.tag_id}
+                                >
+                                    <span className="tag-label">
+                                        {tag.tag_name}
+                                    </span>
+
+                                    <button
+                                        className="delete-button"
+                                        onClick={() =>
+                                            handleRemoveAssignedTag(tag.tag_id)
+                                        }
+                                        title="Remove tag from trade"
+                                    >
+                                        <Trash2 size={15} />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </div>
 
             <div className="tags-table-card">
                 <div className="section-header">
