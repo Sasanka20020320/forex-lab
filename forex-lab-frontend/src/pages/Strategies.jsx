@@ -151,16 +151,16 @@ const Strategies = () => {
                     </div>
 
                     <div className="form-actions">
-                        <button type="submit" className="save-strategy-btn">
-                            {editingStrategyId ? "Update Strategy" : "Save Strategy"}
-                        </button>
-
                         <button
                             type="button"
                             className="cancel-strategy-btn"
                             onClick={resetForm}
                         >
                             Cancel
+                        </button>
+
+                        <button type="submit" className="save-strategy-btn">
+                            {editingStrategyId ? "Update Strategy" : "Save Strategy"}
                         </button>
                     </div>
                 </form>

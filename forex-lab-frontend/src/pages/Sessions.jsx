@@ -170,16 +170,16 @@ const Sessions = () => {
                     </div>
 
                     <div className="form-actions">
-                        <button type="submit" className="save-session-btn">
-                            {editingSessionId ? "Update Session" : "Save Session"}
-                        </button>
-
                         <button
                             type="button"
                             className="cancel-session-btn"
                             onClick={resetForm}
                         >
                             Cancel
+                        </button>
+
+                        <button type="submit" className="save-session-btn">
+                            {editingSessionId ? "Update Session" : "Save Session"}
                         </button>
                     </div>
                 </form>

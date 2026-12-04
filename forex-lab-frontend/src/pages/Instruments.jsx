@@ -203,16 +203,16 @@ const Instruments = () => {
                     </div>
 
                     <div className="form-actions">
-                        <button type="submit" className="save-instrument-btn">
-                            {editingInstrumentId ? "Update Instrument" : "Save Instrument"}
-                        </button>
-
                         <button
                             type="button"
                             className="cancel-instrument-btn"
                             onClick={resetForm}
                         >
                             Cancel
+                        </button>
+
+                        <button type="submit" className="save-instrument-btn">
+                            {editingInstrumentId ? "Update Instrument" : "Save Instrument"}
                         </button>
                     </div>
                 </form>
