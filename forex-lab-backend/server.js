@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require("cors");
+const helmet = require("helmet");
 require("dotenv").config();
 
 const pool = require("./src/config/db");
@@ -7,11 +8,13 @@ const pool = require("./src/config/db");
 const app = express();
 
 // Middleware
+app.use(helmet());
+
 app.use(cors({
     origin: "http://localhost:5173"
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 // Routes
 const accountRoutes = require("./src/routes/accountRoutes");

@@ -51,6 +51,18 @@ const getTradeTags = async (req, res) => {
 // Assign a tag to a trade
 const assignTagToTrade = async (req, res) => {
     try {
+        // Validate request body
+        if (
+            !req.body ||
+            typeof req.body !== "object" ||
+            Array.isArray(req.body)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Request body must be a valid object"
+            });
+        }
+
         const { trade_id, tag_id } = req.body;
 
         // Validate IDs

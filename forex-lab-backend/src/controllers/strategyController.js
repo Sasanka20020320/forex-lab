@@ -63,6 +63,18 @@ const getStrategyById = async (req, res) => {
 
 // POST create a strategy
 const createStrategy = async (req, res) => {
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+
     const { user_id, strategy_name, description } = req.body;
 
     // Validate required fields
@@ -152,6 +164,19 @@ const createStrategy = async (req, res) => {
 // PUT update a strategy
 const updateStrategy = async (req, res) => {
     const id = Number(req.params.id);
+
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+    
     const { user_id, strategy_name, description } = req.body;
 
     // Validate strategy ID

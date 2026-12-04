@@ -61,6 +61,18 @@ const getAccountById = async (req, res) => {
 
 // Create a trading account
 const createAccount = async (req, res) => {
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+
     try {
         const {
             user_id,
@@ -203,6 +215,18 @@ const updateAccount = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "account_id must be a positive integer"
+            });
+        }
+
+        // Validate request body
+        if (
+            !req.body ||
+            typeof req.body !== "object" ||
+            Array.isArray(req.body)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Request body must be a valid object"
             });
         }
 

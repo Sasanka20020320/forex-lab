@@ -89,6 +89,18 @@ const getTradeNoteById = async (req, res) => {
 
 // Create a trade journal note
 const createTradeNote = async (req, res) => {
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+    
     const { trade_id, title, note_description } = req.body;
 
     // Validate trade ID

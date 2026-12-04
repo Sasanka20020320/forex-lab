@@ -101,6 +101,18 @@ const getTradingSessionById = async (req, res) => {
 
 // POST create trading session
 const createTradingSession = async (req, res) => {
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+
     const {
         session_name,
         start_time,
@@ -209,6 +221,18 @@ const updateTradingSession = async (req, res) => {
         return res.status(400).json({
             success: false,
             message: "Invalid session id"
+        });
+    }
+
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
         });
     }
 

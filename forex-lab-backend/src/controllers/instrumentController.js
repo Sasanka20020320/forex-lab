@@ -63,6 +63,18 @@ const getInstrumentById = async (req, res) => {
 
 // Create instrument
 const createInstrument = async (req, res) => {
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+
     const {
         symbol,
         instrument_name, 
@@ -166,6 +178,18 @@ const createInstrument = async (req, res) => {
 // Update instrument
 const updateInstrument = async (req, res) => {
     const id = Number(req.params.id);
+
+    // Validate request body
+    if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
 
     const {
         symbol,

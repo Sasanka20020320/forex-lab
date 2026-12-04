@@ -126,6 +126,17 @@ const getTradeById = async (req, res) => {
 
 // POST create a trade
 const createTrade = async (req, res) => {
+     if (
+        !req.body ||
+        typeof req.body !== "object" ||
+        Array.isArray(req.body)
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Request body must be a valid object"
+        });
+    }
+    
     const {
         account_id,
         strategy_id,
