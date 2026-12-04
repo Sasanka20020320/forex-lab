@@ -1,0 +1,137 @@
+.instruments-table-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.instruments-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+
+.instruments-table th,
+.instruments-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.instruments-table th {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.instruments-table td {
+    font-size: 14px;
+}
+
+.instruments-page tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.instruments-table td:last-child {
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.add-instrument-btn,
+.save-instrument-btn {
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.add-instrument-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.instrument-form {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.instrument-form h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+}
+
+.instrument-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.instrument-form label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.instrument-form input,
+.instrument-form select {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 11px;
+    font: inherit;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cancel-instrument-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.edit-instrument-btn {
+    background: transparent;
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.delete-instrument-btn {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-instrument-btn:hover,
+.save-instrument-btn:hover {
+    opacity: 0.9;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
