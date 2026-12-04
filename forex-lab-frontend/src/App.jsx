@@ -9,6 +9,7 @@ import Strategies from "./pages/Strategies";
 import Instruments from "./pages/Instruments";
 import Sessions from "./pages/Sessions";
 import Journal from "./pages/Journal";
+import Tags from "./pages/Tags";
 
 function App() {
   const [theme, setTheme] = useState(
@@ -43,6 +44,7 @@ function App() {
         <Route path="/instruments" element={<Instruments />} />
         <Route path="/sessions" element={<Sessions />} />
         <Route path="/journal" element={<Journal />} />
+        <Route path="/tags" element={<Tags />} />
       </Route>
     </Routes>
   );

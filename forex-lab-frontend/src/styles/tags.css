@@ -1,0 +1,207 @@
+
+.tags-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tags-table-card,
+.tag-form-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.tag-form-card {
+    max-width: 550px;
+}
+
+.tag-form-header,
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tag-form-header h2,
+.section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.section-header span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Add Journal Button */
+.add-tags-btn,
+.save-tags-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.add-tags-btn:hover,
+.save-tags-btn:hover {
+    background: var(--accent-hover);
+}
+
+.tag-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.close-tags-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.tag-form-card label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.tag-form-card input {
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+}
+
+.tag-form-card input:focus {
+    border-color: var(--accent-primary);
+}
+
+.tag-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Form Actions */
+.tags-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cancel-tags-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.tag-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--accent-primary);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tags-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tags-table th,
+.tags-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tags-table th {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tags-table td {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.tags-page tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.tags-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tags-actions {
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+.edit-tags-btn,
+.delete-tags-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.edit-tags-btn {
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+}
+
+.delete-tags-btn {
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.table-message {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 24px;
+}
+
+@media (max-width: 600px) {
+    .tags-table-card,
+    .tag-form-card {
+        padding: 14px;
+    }
+
+    .tags-table th,
+    .tags-table td {
+        padding: 10px 8px;
+    }
+}

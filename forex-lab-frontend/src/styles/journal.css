@@ -1,11 +1,9 @@
 /* Journal Page */
-
 .journal-page {
     width: 100%;
 }
 
 /* Header */
-
 .journal-page .page-header {
     display: flex;
     justify-content: space-between;
@@ -25,7 +23,6 @@
 }
 
 /* Add Journal Button */
-
 .add-journal-btn,
 .save-journal-btn {
     display: flex;
@@ -47,7 +44,6 @@
 }
 
 /* Journal Form */
-
 .journal-form {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -117,7 +113,6 @@
 }
 
 /* Form Actions */
-
 .journal-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -136,7 +131,6 @@
 }
 
 /* Journal Table */
-
 .journal-table-container {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -169,8 +163,8 @@
     font-size: 14px;
 }
 
-.journal-table tbody tr:hover {
-    background: var(--bg-primary);
+.journal-page tbody tr:hover {
+    background: var(--bg-hover);
 }
 
 .journal-actions {
@@ -179,7 +173,6 @@
 }
 
 /* Action Buttons */
-
 .edit-journal-btn,
 .delete-journal-btn {
     display: inline-flex;
@@ -203,7 +196,6 @@
 }
 
 /* Messages */
-
 .journal-message {
     color: var(--text-secondary);
     padding: 16px 0;
@@ -219,7 +211,6 @@
 }
 
 /* Read More */
-
 .read-more-btn {
     display: block;
     background: transparent;
@@ -232,7 +223,6 @@
 }
 
 /* Journal Modal */
-
 .journal-modal-overlay {
     position: fixed;
     inset: 0;
