@@ -115,6 +115,7 @@
 .analytics-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
+    align-items: start;
     gap: 18px;
     margin-top: 22px;
 }
@@ -165,6 +166,351 @@
 .chart-placeholder span {
     font-size: 11px;
     color: var(--text-muted);
+}
+
+/* Trading Session Performance chart */
+.chart-container.session-chart-container {
+    height: 520px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* P/L Calendar */
+.calendar-card {
+    min-width: 0;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.calendar-navigation h4 {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+.calendar-nav-button,
+.calendar-today-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    color: var(--text-secondary);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-nav-button:hover,
+.calendar-today-button:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.calendar-today-button {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.calendar-month-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.calendar-month-summary span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.calendar-month-summary strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-month-summary .profit-text {
+    color: var(--success);
+}
+
+.calendar-month-summary .loss-text {
+    color: var(--danger);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-weekday {
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 650;
+    color: var(--text-muted);
+}
+
+.calendar-empty-day {
+    min-height: 65px;
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 65px;
+    padding: 6px 3px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-day:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.calendar-day.selected {
+    border: 2px solid var(--accent-primary);
+}
+
+.calendar-day-number {
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.calendar-day-trades {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+.calendar-day-pl {
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-day.profitable {
+    background-color: rgba(34, 197, 94, 0.10);
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+.calendar-day.profitable .calendar-day-pl {
+    color: var(--success);
+}
+
+.calendar-day.losing {
+    background-color: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.calendar-day.losing .calendar-day-pl {
+    color: var(--danger);
+}
+
+.calendar-day.breakeven {
+    background-color: rgba(148, 163, 184, 0.10);
+}
+
+.calendar-day.breakeven .calendar-day-pl {
+    color: var(--text-secondary);
+}
+
+.calendar-day.no-trades {
+    background-color: var(--bg-secondary);
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.calendar-legend i {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.legend-profit {
+    background-color: var(--success);
+}
+
+.legend-loss {
+    background-color: var(--danger);
+}
+
+.legend-breakeven {
+    background-color: #94a3b8;
+}
+
+.legend-no-trades {
+    background-color: var(--border-color);
+}
+
+.calendar-message {
+    padding: 30px 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Smaller calendar screens */
+@media (max-width: 480px) {
+    .calendar-card {
+        padding: 14px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        padding: 5px 1px;
+    }
+
+    .calendar-day-number {
+        font-size: 10px;
+    }
+
+    .calendar-day-trades {
+        font-size: 8px;
+    }
+
+    .calendar-day-pl {
+        font-size: 8px;
+    }
+
+    .calendar-legend {
+        gap: 8px;
+    }
+}
+
+
+/* Selected date trade details */
+.calendar-selected-details {
+    margin-top: 18px;
+    padding: 15px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.calendar-selected-details h4 {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--text-primary);
+}
+
+.calendar-selected-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-selected-summary span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.calendar-selected-summary strong {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-selected-summary .profit-text {
+    color: var(--success);
+}
+
+.calendar-selected-summary .loss-text {
+    color: var(--danger);
+}
+
+.calendar-no-trades {
+    padding: 12px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.calendar-trade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calendar-trade-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-trade-item:last-child {
+    border-bottom: none;
+}
+
+.calendar-trade-item > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.calendar-trade-item > div > strong {
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.calendar-trade-item > strong {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
 }
 
 .recent-trades-card {

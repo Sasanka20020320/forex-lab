@@ -3,6 +3,8 @@ import {
     Target,
     TrendingUp,
     BarChart3,
+    ChevronLeft,
+    ChevronRight
 } from "lucide-react";
 
 import {
@@ -29,7 +31,7 @@ import {
     getSessionPerformance,
 } from "../services/dashboardService";
 
-import { getRecentTrades } from "../services/tradeService";
+import { getRecentTrades, getAllTrades } from "../services/tradeService";
 
 import "../styles/dashboard.css";
 
@@ -46,7 +48,98 @@ function Dashboard() {
     const [instrumentLoading, setInstrumentLoading] = useState(true);
     const [sessionPerformance, setSessionPerformance] = useState([]);
     const [sessionLoading, setSessionLoading] = useState(true);
+    const [calendarTrades, setCalendarTrades] = useState([]);
+    const [calendarLoading, setCalendarLoading] = useState(true);
+
     const navigate = useNavigate();
+
+    // P/L Calendar state
+    const [calendarDate, setCalendarDate] = useState(new Date());
+    const [selectedCalendarDate, setSelectedCalendarDate] = useState(null);
+
+    const calendarYear = calendarDate.getFullYear();
+    const calendarMonth = calendarDate.getMonth();
+
+    const goToPreviousMonth = () => {
+        setCalendarDate(
+            new Date(calendarYear, calendarMonth - 1, 1)
+        );
+    };
+
+    const goToNextMonth = () => {
+        setCalendarDate(
+            new Date(calendarYear, calendarMonth + 1, 1)
+        );
+    };
+
+    const goToCurrentMonth = () => {
+        setCalendarDate(new Date());
+    };
+
+    // Group closed trades by closing date
+    const dailyCalendarData = calendarTrades.reduce((acc, trade) => {
+        if (
+            trade.status !== "CLOSED" ||
+            !trade.close_time ||
+            trade.profit_loss === null ||
+            trade.profit_loss === undefined
+        ) {
+            return acc;
+        }
+
+        const date = new Date(trade.close_time);
+        const dateKey = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        if (!acc[dateKey]) {
+            acc[dateKey] = {
+                tradeCount: 0,
+                profitLoss: 0,
+                trades: []
+            };
+        }
+
+        acc[dateKey].tradeCount += 1;
+        acc[dateKey].profitLoss += Number(trade.profit_loss);
+        acc[dateKey].trades.push(trade);
+
+        return acc;
+    }, {});
+
+    // Calendar layout
+    const daysInMonth = new Date(
+        calendarYear,
+        calendarMonth + 1,
+        0
+    ).getDate();
+
+    const firstDayOffset = (
+        new Date(calendarYear, calendarMonth, 1).getDay() + 6
+    ) % 7;
+
+    const calendarDays = [
+        ...Array(firstDayOffset).fill(null),
+        ...Array.from(
+            { length: daysInMonth },
+            (_, index) => index + 1
+        )
+    ];
+
+    const monthTotalProfitLoss = Object.entries(dailyCalendarData)
+        .filter(([dateKey]) => {
+            const [year, month] = dateKey.split("-").map(Number);
+
+            return (
+                year === calendarYear &&
+                month === calendarMonth + 1
+            );
+        })
+        .reduce((total, [, dayData]) => {
+            return total + dayData.profitLoss;
+        }, 0);
 
     // Format monthly performance data
     const formattedMonthlyData = monthlyProfitLoss.map((item) => ({
@@ -142,6 +235,23 @@ function Dashboard() {
         };
 
         fetchRecentTrades();
+    }, []);
+
+    useEffect(() => {
+        const fetchCalendarTrades = async () => {
+            try {
+                setCalendarLoading(true);
+
+                const response = await getAllTrades();
+                setCalendarTrades(response.data || []);
+            } catch (error) {
+                console.error("Failed to fetch calendar trades:", error);
+            } finally {
+                setCalendarLoading(false);
+            }
+        };
+
+        fetchCalendarTrades();
     }, []);
 
     useEffect(() => {
@@ -351,7 +461,7 @@ function Dashboard() {
                     </div>
 
                     <div className="chart-placeholder">
-                        <div className="chart-container">
+                        <div className="chart-container session-chart-container">
                             {sessionLoading ? (
                                 <p>Loading session performance...</p>
                             ) : (
@@ -388,6 +498,235 @@ function Dashboard() {
                             )}
                         </div>
                     </div>
+                </div>
+
+                {/* P/L Calendar */}
+                <div className="analytics-card calendar-card">
+                    <div className="analytics-card-header calendar-header">
+                        <div>
+                            <h3>Profit / Loss Calendar</h3>
+                            <p>Daily realized trading performance.</p>
+                        </div>
+                    </div>
+
+                    {/* Month navigation */}
+                    <div className="calendar-navigation">
+                        <button
+                            type="button"
+                            className="calendar-nav-button"
+                            onClick={goToPreviousMonth}
+                            aria-label="Previous month"
+                        >
+                            <ChevronLeft size={18} />
+                        </button>
+
+                        <h4>
+                            {calendarDate.toLocaleString("en-US", {
+                                month: "long",
+                                year: "numeric"
+                            })}
+                        </h4>
+
+                        <button
+                            type="button"
+                            className="calendar-nav-button"
+                            onClick={goToNextMonth}
+                            aria-label="Next month"
+                        >
+                            <ChevronRight size={18} />
+                        </button>
+
+                        <button
+                            type="button"
+                            className="calendar-today-button"
+                            onClick={goToCurrentMonth}
+                        >
+                            Today
+                        </button>
+                    </div>
+
+                    {/* Monthly total */}
+                    <div className="calendar-month-summary">
+                        <span>Monthly realized P/L</span>
+                        <strong className={
+                            monthTotalProfitLoss > 0
+                                ? "profit-text"
+                                : monthTotalProfitLoss < 0
+                                    ? "loss-text"
+                                    : ""
+                        }>
+                            {monthTotalProfitLoss < 0 ? "-" : monthTotalProfitLoss > 0 ? "+" : ""}
+                            ${Math.abs(monthTotalProfitLoss).toFixed(2)}
+                        </strong>
+                    </div>
+
+                    {calendarLoading ? (
+                        <p className="calendar-message">Loading calendar...</p>
+                    ) : (
+                        <div className="calendar-grid">
+                            {/* Weekday headings */}
+                                {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
+                                    (weekday) => (
+                                        <div key={weekday} className="calendar-weekday">
+                                            {weekday}
+                                        </div>
+                                    )
+                                )}
+
+                                {/* Calendar dates */}
+                                {calendarDays.map((day, index) => {
+                                    if (day === null) {
+                                        return (
+                                            <div
+                                                key={`empty-${index}`}
+                                                className="calendar-empty-day"
+                                            />
+                                        );
+                                    }
+
+                                    const dateKey = [
+                                        calendarYear,
+                                        String(calendarMonth + 1).padStart(2, "0"),
+                                        String(day).padStart(2, "0")
+                                    ].join("-");
+
+                                    const dayData = dailyCalendarData[dateKey];
+                                    const dailyProfitLoss = dayData?.profitLoss ?? 0;
+
+                                    const dayClass = !dayData
+                                        ? "no-trades"
+                                        : dailyProfitLoss > 0
+                                            ? "profitable"
+                                            : dailyProfitLoss < 0
+                                                ? "losing"
+                                                : "breakeven";
+
+                                    const isSelected = selectedCalendarDate
+                                        ? [
+                                            selectedCalendarDate.getFullYear(),
+                                            String(selectedCalendarDate.getMonth() + 1).padStart(2, "0"),
+                                            String(selectedCalendarDate.getDate()).padStart(2, "0")
+                                        ].join("-") === dateKey
+                                        : false;
+
+                                    return (
+                                        <button
+                                            type="button"
+                                            key={dateKey}
+                                            className={`calendar-day ${dayClass} ${
+                                                isSelected ? "selected" : ""
+                                            }`}
+                                            onClick={() => {
+                                                setSelectedCalendarDate(
+                                                    new Date(calendarYear, calendarMonth, day)
+                                                );
+                                            }}
+                                        >
+                                            <span className="calendar-day-number">{day}</span>
+
+                                            {dayData && (
+                                                <>
+                                                    <span className="calendar-day-trades">
+                                                        {dayData.tradeCount}{" "}
+                                                        {dayData.tradeCount === 1 ? "trade" : "trades"}
+                                                    </span>
+
+                                                    <span className="calendar-day-pl">
+                                                        {dailyProfitLoss > 0 ? "+" : ""}
+                                                        ${dailyProfitLoss.toFixed(2)}
+                                                    </span>
+                                                </>
+                                            )}
+                                        </button>
+                                    );
+                                })}
+                        </div>
+                    )}
+
+                    <div className="calendar-legend">
+                        <span><i className="legend-profit" /> Profit</span>
+                        <span><i className="legend-loss" /> Loss</span>
+                        <span><i className="legend-breakeven" /> Breakeven</span>
+                        <span><i className="legend-no-trades" /> No trades</span>
+                    </div>
+
+                    {/* Selected Date Trade Details */}
+                    {selectedCalendarDate && (() => {
+                        const selectedDateKey = [
+                            selectedCalendarDate.getFullYear(),
+                            String(selectedCalendarDate.getMonth() + 1).padStart(2, "0"),
+                            String(selectedCalendarDate.getDate()).padStart(2, "0")
+                        ].join("-");
+
+                        const selectedDayData = dailyCalendarData[selectedDateKey];
+                        const selectedTrades = selectedDayData?.trades || [];
+
+                        return (
+                            <div className="calendar-selected-details">
+                                <h4>
+                                    Trades on {selectedCalendarDate.toLocaleDateString(
+                                        "en-US",
+                                        {
+                                            day: "numeric",
+                                            month: "long",
+                                            year: "numeric"
+                                        }
+                                    )}
+                                </h4>
+
+                                {selectedTrades.length === 0 ? (
+                                    <p className="calendar-no-trades">
+                                        No closed trades on this date.
+                                    </p>
+                                ) : (
+                                    <>
+                                        <div className="calendar-selected-summary">
+                                            <span>{selectedTrades.length} closed trades</span>
+                                            <strong className={
+                                                selectedDayData.profitLoss > 0
+                                                    ? "profit-text"
+                                                    : selectedDayData.profitLoss < 0
+                                                        ? "loss-text"
+                                                        : ""
+                                            }>
+                                                {selectedDayData.profitLoss > 0 ? "+" : ""}
+                                                ${selectedDayData.profitLoss.toFixed(2)}
+                                            </strong>
+                                        </div>
+
+                                        <div className="calendar-trade-list">
+                                            {selectedTrades.map((trade) => (
+                                                <div
+                                                    className="calendar-trade-item"
+                                                    key={trade.trade_id}
+                                                >
+                                                    <div>
+                                                        <strong>{trade.symbol}</strong>
+                                                        <span className={`trade-type ${
+                                                            trade.trade_type?.toLowerCase()
+                                                        }`}>
+                                                            {trade.trade_type}
+                                                        </span>
+                                                    </div>
+
+                                                    <strong className={
+                                                        Number(trade.profit_loss) > 0
+                                                            ? "profit-positive"
+                                                            : Number(trade.profit_loss) < 0
+                                                                ? "profit-negative"
+                                                                : ""
+                                                    }>
+                                                        {Number(trade.profit_loss) > 0 ? "+" : ""}
+                                                        ${Number(trade.profit_loss).toFixed(2)}
+                                                    </strong>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+                        );
+                    })()}
                 </div>
             </div>
 
